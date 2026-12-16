@@ -66,16 +66,17 @@
       <h2 id="move">Moving and copying files</h2>
 
       <!-- Copy files from one location to another -->
-      <label class="recipe" for="basic-rsync">Copy Files from One Location to Another</label>
+      <label class="recipe" for="basic-rsync">Copy files from one Location to another</label>
       <input type="checkbox" id="basic-rsync">
       <div class="hiding">
 		<p><code>rsync -avh /EXAMPLE/PATH/FILES/ /EXAMPLE/PATH/DESTINATION</code></p>
 		<p>This will copy all files in a directory and copy them into a new directory elsewhere. The benefit of using rsync instead of orinary copying is that rsync verifies the completeness and accuracy of each file after transfer using a checksum. Useful virtually any time you have to move files from one storage location to another.</p>
         <dl>
+          <dt>rsync</dt><dd>starts the command</dd>
           <dt>-avh</dt><dd>three flags to set a collection of preferences for the transfer<br>
-		  archive mode automatically sets multiple other flags which ensure the directory is searched recursively and all symlinks, permissions, timestamps, and ownership information are retained<br>
-		  increases the default verbosity so files will be listed in the terminal window as they are completed<br>
-		  file size numbers in the terminal window will be displayed in a human readable form, such as MB or GB, instead of bytes</dd>
+		  -a archive mode automatically sets multiple other flags which ensure the directory is searched recursively and all symlinks, permissions, timestamps, and ownership information are retained<br>
+		  -v increases the default verbosity so files will be listed in the terminal window as they are completed<br>
+		  -h file size numbers in the terminal window will be displayed in a human readable form, such as MB or GB, instead of bytes</dd>
 		  <dt>/EXAMPLE/PATH/FILES/</dt><dd>the path to the folder containing the files you would like to copy</dd>
           <dt>/EXAMPLE/PATH/DESTINATION</dt><dd>the path to the folder where you would like the copies saved</dd>
 		</dl>
@@ -161,7 +162,7 @@
       </div>
 
       <!-- Rewrap HDV to MKV -->
-      <label class="recipe" for="rewrap-hdv">Rewrap DV video to .dv file</label>
+      <label class="recipe" for="rewrap-hdv">Rewrap HDV video file MKV</label>
       <input type="checkbox" id="rewrap-hdv">
       <div class="hiding">
         <p><code>ffmpeg -i /PATH/TO/input_file.m2t -map 0:v -map 0:a -c copy /PATH/TO/output_file.mkv</code></p>
