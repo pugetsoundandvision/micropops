@@ -65,16 +65,38 @@
     <div class="well">
       <h2 id="move">Moving and copying files</h2>
 
+      <!-- Copy files from one location to another -->
+      <label class="recipe" for="basic-rsync">Copy Files from One Location to Another</label>
+      <input type="checkbox" id="basic-rsync">
+      <div class="hiding">
+		<p><code>rsync -avh /EXAMPLE/PATH/FILES/ /EXAMPLE/PATH/DESTINATION</code></p>
+		<p>This will copy all files in a directory and copy them into a new directory elsewhere. The benefit of using rsync instead of orinary copying is that rsync verifies the completeness and accuracy of each file after transfer using a checksum. Useful virtually any time you have to move files from one storage location to another.</p>
+        <dl>
+          <dt>-avh</dt><dd>three flags to set a collection of preferences for the transfer<br>
+		  archive mode automatically sets multiple other flags which ensure the directory is searched recursively and all symlinks, permissions, timestamps, and ownership information are retained<br>
+		  increases the default verbosity so files will be listed in the terminal window as they are completed<br>
+		  file size numbers in the terminal window will be displayed in a human readable form, such as MB or GB, instead of bytes</dd>
+		  <dt>/EXAMPLE/PATH/FILES/</dt><dd>the path to the folder containing the files you would like to copy</dd>
+          <dt>/EXAMPLE/PATH/DESTINATION</dt><dd>the path to the folder where you would like the copies saved</dd>
+		</dl>
+        <p><strong>Variation:</strong> copy a folder itself, not only its contents by leaving out the trailing slash</p>
+        <p><code>rsync -avh /EXAMPLE/PATH/FILES /EXAMPLE/PATH/DESTINATION</code></p>
+        <p>When using rsync, take note of the trailing slashes on your file paths. If there is no slash at the end of the file path, rsync will copy the specified folder itself, including all of its contents. If there is a trailing slash, rsync will copy the <em>contents</em> of that folder, but not the top-level folder itself.</p>
+        <p><strong>Variation:</strong> display rsync's progress with <code>--progress</code> option</p>
+        <p><code>rsync -avh --progress /EXAMPLE/PATH/FILES/ /EXAMPLE/PATH/DESTINATION</code></p>
+        <p>The terminal will show file sizes and progress percentages while transferring, as well as a summary at the end. This can be very helpful as rsync's verbosity, even with the -v flag set, is still minimal.</p>
+	  </div>
+
       <!-- Copy all access files into new directory -->
       <label class="recipe" for="basic-structure">Copy all Access files into a new directory</label>
       <input type="checkbox" id="basic-structure">
       <div class="hiding">
-        <p>This is a loop script that will find all .MP4s in a directory and copy them into a new directory elsewhere. Useful for copying all access files from a directory and putting them into an Access copies folder.</p>
-	<p>First, <code>cd</code> into the directory holding the access files you want to copy. At MIPoPS, this is usually the Participating Institutions directory.</p>
+        <p>This is a loop script that will find all .MP4s in a directory and <strong>copy</strong> them into a new directory elsewhere. Useful for copying all access files from a directory and putting them into an Access copies folder.</p>
+	<p>First, <code>cd</code> into the directory holding the access files you want to copy.</p>
 	<p><code>cd /MIPoPS/Desktop/PIs/Institution1</code><br>
 	<p>Next, run the following shell script:<p>
         <code>#!/bin/bash<br>while read TARGET<br>
-        do rsync -av "$TARGET" /EXAMPLE/PATH/ACCESSFILES<br>
+        do rsync -avh "$TARGET" /EXAMPLE/PATH/ACCESSFILES<br>
         done < <(find "$PWD" -iname "*.mp4")</code></p>
         <p>This script could be modified to look for and move other file types by modifing the input between the final quotation marks in the last line. Replacing <code>"*.mp4"</code> with <code>"*.dv"</code> would return all files ending in .dv. Replacing <code>"*.mp4"</code> with <code>"SAM_2019_*.*"</code> would move all files that have the naming convention "SAM_2019" of any file type. The asterix is a wildcard.</P>
       </div>
@@ -83,7 +105,7 @@
       <label class="recipe" for="streaming-saving">Move all Access files into their respective directories</label>
       <input type="checkbox" id="streaming-saving">
       <div class="hiding">
-        <p>This script runs a loop that identifies all MP4s in a directory, then moves them into directories that have the same name.</p>
+        <p>This script runs a loop that identifies all MP4s in a directory, then <strong>moves</strong> them into directories that have the same name.</p>
 	<p>At MIPoPS, this is useful for moving all access copies into their respective directories. For example, <strong>SMA_5795.mp4</strong> would be moved into the directory <strong>SMA_5795</strong></P>
 	<p>First, run: <code>cd /PATH/TO/TARGET/DIR</code><p>
 	<p>At MIPoPS, this might look like: <code>cd /MIPoPS/Desktop/Partner1</code></p>
@@ -125,16 +147,35 @@
       <label class="recipe" for="rewrap-dv">Rewrap DV video to .dv file</label>
       <input type="checkbox" id="rewrap-dv">
       <div class="hiding">
-        <p><code>ffmpeg -i /PATH/TO/input_file -f rawvideo -c:v copy /PATH/TO/output_file.dv</code></p>
+        <p><code>ffmpeg -i /PATH/TO/input_file.ext -f rawvideo -c:v copy /PATH/TO/output_file.dv</code></p>
         <p>This script will take a video that is encoded in the <a href="https://en.wikipedia.org/wiki/DV" target="_blank">DV Codec</a> but wrapped in a different container (such as MOV) and rewrap it into a raw DV file (with the .dv extension). Since DV files potentially contain a great deal of provenance metadata within the DV stream, it is necessary to rewrap files in this method to avoid unintentional stripping of this metadata.</p>
         <dl>
           <dt>ffmpeg</dt><dd>starts the command</dd>
-          <dt>-i /PATH/TO/input_file</dt><dd>path and name of the input file. To copy the full path of a file on a Mac, right-click on the file, then, while in the right-click menu, hold down the "OPTION" key to reveal the "Copy as Pathname" option.</dd>
+          <dt>-i /PATH/TO/input_file.ext</dt><dd>path and name of the input file. To copy the full path of a file on a Mac, right-click on the file, then, while in the right-click menu, hold down the "OPTION" key to reveal the "Copy as Pathname" option.</dd>
           <dt>-f rawvideo</dt><dd>this tells FFmpeg to pass the video stream as raw video data without remuxing. This step is what ensures the survival of embedded metadata versus a standard rewrap.</dd>
           <dt>-c:v copy</dt><dd>copy the DV stream directly, without re-encoding.</dd>
           <dt>/PATH/TO/output_file.dv</dt><dd>tells FFmpeg to use the DV wrapper for the output. To copy the full path of a file on a Mac, right-click on the file, then, while in the right-click menu, hold down the "OPTION" key to reveal the "Copy as Pathname" option.</dd>
         </dl>
 	<small>This section taken from <a href="https://amiaopensource.github.io/ffmprovisr/" target="_blank">ffimprovisr</a></small>
+        <p class="link"></p>
+      </div>
+
+      <!-- Rewrap HDV to MKV -->
+      <label class="recipe" for="rewrap-hdv">Rewrap DV video to .dv file</label>
+      <input type="checkbox" id="rewrap-hdv">
+      <div class="hiding">
+        <p><code>ffmpeg -i /PATH/TO/input_file.m2t -map 0:v -map 0:a -c copy /PATH/TO/output_file.mkv</code></p>
+        <p>This script will take a video that is structured as an <a href="https://en.wikipedia.org/wiki/MPEG_transport_stream" target="_blank">MPEG transport stream</a> and extract only the audio and video streams without re-encoding them. <strong>NOTE:</strong> Using this command, the metadata bitstreams will not be present in the mkv output. Ensure that either the original m2t, or the separate streams themselves, are separately preserved.</p>
+        <dl>
+          <dt>ffmpeg</dt><dd>starts the command</dd>
+          <dt>-i /PATH/TO/input_file.m2t</dt><dd>path and name of the input file. To copy the full path of a file on a Mac, right-click on the file, then, while in the right-click menu, hold down the "OPTION" key to reveal the "Copy as Pathname" option.</dd>
+          <dt>-map 0:v</dt>
+		  <dt>-map 0:a</dt><dd>map all video and audio streams of the input to the output.<br>
+		  By default, FFmpeg will only map one stream of each type (video, audio, subtitles) to the output file. However, files may have multiple streams of a given type - for example, a video may have several audio tracks for different languages. Therefore, if you want to preserve all the streams in the original, it's necessary to use this option.</dd>
+          </dd>
+          <dt>-c copy</dt><dd>copy the streams directly, without re-encoding.</dd>
+          <dt>/PATH/TO/output_file.mkv</dt><dd>path and name of the output file. To copy the full path of a file on a Mac, right-click on the file, then, while in the right-click menu, hold down the "OPTION" key to reveal the "Copy as Pathname" option.<br></dd>
+        </dl>
         <p class="link"></p>
       </div>
     </div>
@@ -174,7 +215,7 @@
           <dt>-map 0</dt><dd>tells FFmpeg to map all streams of the input to the output.<br>
           <dt><em>/PATH/TO/output_file</em></dt><dd>path, name and extension of the output file. To copy the full path of a file on a Mac, right-click on the file, then, while in the right-click menu, hold down the "OPTION" key to reveal the "Copy as Pathname" option.</dd>
         </dl>
-        <p>Variation: trim file by setting duration, by using <code>-t</code> instead of <code>-to</code></p>
+        <p><strong>Variation:</strong> trim file by setting duration, by using <code>-t</code> instead of <code>-to</code></p>
         <p><code>ffmpeg -i <em>input_file</em> -ss 00:05:00 -t 10 -c copy <em>output_file</em></code></p>
         <dl>
           <dt>-ss 00:05:00 -t 10</dt><dd>Beginning five minutes into the original video, this command will create a 10-second-long excerpt.</dd>
